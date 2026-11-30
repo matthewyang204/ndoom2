@@ -96,6 +96,7 @@ int  	toupper_int(int i);
 boolean	access_ok(const char *file);
 void	I_GetMainDir(char* dir);
 void 	I_Error (char *error, ...);
+void    I_Warning (char *error, ...);
 
 //Set by I_Error()
 extern boolean fuck;
