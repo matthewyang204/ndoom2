@@ -10,7 +10,7 @@ int line=0;
 int prx=-1;
 int pry=-1;
 
-void dispBuf( unsigned char* buf, char* message, int ret )
+void dispBuf(uint16_t* buf, char* message, int ret)
 { int l = strlen(message);
   int i, stop=0;
   for (i = 0; i < l && !stop; i++) {
@@ -38,7 +38,7 @@ void dispBuf( unsigned char* buf, char* message, int ret )
   }
 }
 
-void displnBuf( unsigned char* buf, char* message, int ret )
+void displnBuf(uint16_t* buf, char* message, int ret)
 {	dispBuf(buf, message, ret);
 	col=0;
 	line++;

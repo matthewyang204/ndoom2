@@ -69,6 +69,8 @@
 
 #include "c_common.h" // CX port
 
+char doomwad[64];
+char doomsav[32];
 
 #define SAVEGAMESIZE	0x2c000
 #define SAVESTRINGSIZE	24

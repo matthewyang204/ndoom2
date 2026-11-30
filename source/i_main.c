@@ -28,6 +28,7 @@
 
 
 #include "doomdef.h"
+#include "screen.h"
 
 //#include "m_argv.h"
 #include "d_main.h"

@@ -70,6 +70,9 @@
 #include "charmap.h" // CX port
 #include "browse.h" // CX port
 #include "screen.h"
+#include "touchpad.h"
+
+extern unsigned char sscreen[SCREEN_SIZE];
 
 //
 // D-DoomLoop()
@@ -526,7 +529,6 @@ void addshellext(char* extension, char* name)
 // D_DoomMain
 //
 extern int mode_bits;
-unsigned char sscreen[SCREEN_SIZE];
 void D_DoomMain (int argc, char* argv[])
 {	int i;
 	addshellext("wad","ndoom");

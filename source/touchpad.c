@@ -1,5 +1,6 @@
 #include <os.h>
 #include "touchpad.h"
+#include "tools.h"
 
 touchpad_report_t* tpreport = 0;
 touchpad_info_t* tpinfo = 0;

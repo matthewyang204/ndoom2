@@ -21,7 +21,7 @@ uint16_t* getScreen()
 void setScreen(uint16_t* buf)
 {	
 	SCREEN_BASE_ADDR=buf;
-	*(volatile unsigned*) SCREEN_BASE_PTR = buf;
+	*(volatile unsigned*) SCREEN_BASE_PTR = (unsigned int)buf;
 }
 
 uint8_t screenType() {
@@ -80,7 +80,7 @@ void startScreen()
 		switchScrOffOn(0); // prevents displaying garbage when the screen mode will be changed
 		if(!malloc_screen) {
 			malloc_screen=(uint16_t*) malloc(SCREEN_SIZE);
-			clrBuf(malloc_screen,0);
+			clrBuf(malloc_screen);
 			setScreen(malloc_screen);
 		}
 		*(volatile unsigned*) SCREEN_MODE_ADDR = mode;
@@ -103,7 +103,7 @@ void stopScreen()
 			free(malloc_screen);
 			malloc_screen=0;
 		}
-		clrBuf(SCREEN_BASE_ADDR,0);
+		clrBuf(SCREEN_BASE_ADDR);
 		switchScrOffOn(1);
 	}
 	else {
@@ -141,9 +141,9 @@ void setBufPixelRGB(uint16_t* buf, uint16_t x, uint16_t y, uint8_t r, uint8_t g,
 	}
 }
 
-void convertRGB565toGS(uint16_t* sscreen, uint16_t  w, uint16_t  h) {
+void convertRGB565toGS(uint8_t* sscreen, uint16_t  w, uint16_t  h) {
 	uint16_t  i,j;
-	uint16_t* ptr=sscreen;
+	uint16_t* ptr=(uint16_t*)sscreen;
 	uint16_t val;
 	uint8_t r,g,b;
 	for(j=0;j<h;j++)
@@ -157,9 +157,9 @@ void convertRGB565toGS(uint16_t* sscreen, uint16_t  w, uint16_t  h) {
 		}
 }
 
-void convertRGB565320to240(uint16_t* buffer) {
+void convertRGB565320to240(uint8_t* buffer) {
 	uint16_t  i,j;
-	uint16_t* ptr=buffer;
+	uint16_t* ptr=(uint16_t*)buffer;
 	uint16_t* tmpbuffer=malloc(SCREEN_SIZE);
 	uint16_t val;
 	for(j=0;j<SCREEN_HEIGHT;j++)
@@ -172,7 +172,7 @@ void convertRGB565320to240(uint16_t* buffer) {
 	free(tmpbuffer);
 }
 
-void convertRGB565(uint16_t* buffer, uint8_t buf_type)
+void convertRGB565(uint8_t* buffer, uint8_t buf_type)
 {
 	if(!has_colors)
 		convertRGB565toGS(buffer,SCREEN_WIDTH,SCREEN_HEIGHT);

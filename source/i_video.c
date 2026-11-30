@@ -23,6 +23,7 @@
 
 //static const char rcsid[] = "$Id: i_x.c,v 1.6 1997/02/03 22:45:10 b1 Exp $";
 
+#define OLD_SCREEN_API
 #include <os.h>
 
 #include "doomstat.h"
@@ -127,7 +128,7 @@ void I_DisableGraphics(void)
 	if(has_colors)	lcd_incolor();
 	else		lcd_ingray();
 	//reset the LCD buffer
-	*(volatile unsigned*)BFS_ADDR= orig_address; // CX2 port
+	*(volatile unsigned*)BFS_ADDR= (unsigned int)orig_address; // CX2 port
 	////Reset contrast - we're not changing it in I_InitGraphics anymore, since the palette is so awesome now
 	*(volatile unsigned*)LCD_CNTRST = orig_contrast; // CX port
 	//Reset palette
@@ -365,7 +366,7 @@ void I_InitGraphics(void)
 			pallette_r[i]=t_pallette_r[i]; // CX port
 		} // CX port
 	} // CX port	
-	orig_address = *(volatile unsigned*)BFS_ADDR;	// CX port
+	orig_address = (unsigned int*)*(volatile unsigned*)BFS_ADDR;	// CX port
 	orig_contrast = *(volatile unsigned*)LCD_CNTRST; // CX port
 	LCD_BUFFER= malloc(SCREEN_PIXELS); // CX2 port
 	//Floodfill the entire Nspire screen, to eliminate garbage pixels
