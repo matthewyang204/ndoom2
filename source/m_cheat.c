@@ -56,7 +56,7 @@ cht_CheckCheat
 
     if (key >= 'A' && key <= 'Z')
         key = key + ('a' - 'A');
-    if ((key < 'a' || key > 'z') && (key < '0' || key > '9') && key != ' ')
+    if ((key < 'a' || key > 'z') && key != ' ')
     {
         return 0; 
     }
