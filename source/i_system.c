@@ -346,9 +346,8 @@ void I_StartTic (void)
 		G_LoadGame(doomsav); // CX port
 
 	//For movement+shooting, differentiate between Touchpad/Clickpad/Emulator
-		// Forward calculator letter keys as character events so Doom's
-		// cheat sequence handler can receive them. Keep existing gameplay
-		// mappings below active as well.
+		// Forward calculator letter keys as character events so Doom's cheat
+		// sequence handler can receive a single keydown per physical press.
 		{
 			static const t_key letter_keys[] = {
 				KEY_NSPIRE_A, KEY_NSPIRE_B, KEY_NSPIRE_C, KEY_NSPIRE_D,
@@ -359,13 +358,20 @@ void I_StartTic (void)
 				KEY_NSPIRE_U, KEY_NSPIRE_V, KEY_NSPIRE_W, KEY_NSPIRE_X,
 				KEY_NSPIRE_Y, KEY_NSPIRE_Z
 			};
+			static const int letter_codes[] = {
+				'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+				'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'
+			};
+			static boolean letter_was_down[sizeof(letter_keys) / sizeof(letter_keys[0])];
 			int i;
 			for (i = 0; i < sizeof(letter_keys) / sizeof(letter_keys[0]); ++i) {
-				if (isKeyPressed(letter_keys[i])) {
+				boolean down = isKeyPressed(letter_keys[i]);
+				if (down && !letter_was_down[i]) {
 					event.type = ev_keydown;
-					event.data1 = 'a' + i;
+					event.data1 = letter_codes[i];
 					D_PostEvent(&event);
 				}
+				letter_was_down[i] = down;
 			}
 		}
 
