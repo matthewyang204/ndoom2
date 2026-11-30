@@ -42,34 +42,41 @@ static unsigned char	cheat_xlate_table[256];
 //
 int
 cht_CheckCheat
-( cheatseq_t*	cht,
-  char		key )
+( cheatseq_t*   cht,
+  char      key )
 {
     int i;
     int rc = 0;
 
     if (firsttime)
     {
-	firsttime = 0;
-	for (i=0;i<256;i++) cheat_xlate_table[i] = SCRAMBLE(i);
+        firsttime = 0;
+        for (i=0;i<256;i++) cheat_xlate_table[i] = SCRAMBLE(i);
+    }
+
+    if (key >= 'A' && key <= 'Z')
+        key = key + ('a' - 'A');
+    if (key < 'a' || key > 'z')
+    {
+        return 0; 
     }
 
     if (!cht->p)
-	cht->p = cht->sequence; // initialize if first time
+        cht->p = cht->sequence; // initialize if first time
 
     if (*cht->p == 0)
-	*(cht->p++) = key;
-    else if
-	(cheat_xlate_table[(unsigned char)key] == *cht->p) cht->p++;
+        *(cht->p++) = key;
+    else if (cheat_xlate_table[(unsigned char)key] == *cht->p) 
+        cht->p++;
     else
-	cht->p = cht->sequence;
+        cht->p = cht->sequence;
 
     if (*cht->p == 1)
-	cht->p++;
+        cht->p++;
     else if (*cht->p == 0xff) // end of sequence character
     {
-	cht->p = cht->sequence;
-	rc = 1;
+        cht->p = cht->sequence;
+        rc = 1;
     }
 
     return rc;
